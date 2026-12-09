@@ -32,3 +32,16 @@ function openLightbox(i) {
 fullscreen_array.forEach((icon, i) => {
   icon.addEventListener("click", () => openLightbox(i));
 });
+
+lightboxClose.addEventListener("click", checkLighBox);
+
+window.addEventListener("click", (e) => {
+  if (
+    e.target == lightboxBlackBg ||
+    e.target.className === "lightbox__container" ||
+    e.target.className === "lightbox"
+  ) {
+    lightbox.style.display = "none";
+    showLightBox = false;
+  }
+});
