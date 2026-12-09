@@ -63,3 +63,17 @@ lightboxNext.addEventListener("click", () => {
 lightboxPrev.addEventListener("click", () => {
   removeImageIndex();
 });
+
+window.addEventListener("keydown", (e) => {
+  if (showLightBox && e.code === "Escape") {
+    lightbox.style.display = "none";
+    showLightBox = false;
+    return;
+  }
+  if (showLightBox && e.code === "ArrowRight") {
+    return addImageIndex();
+  }
+  if (showLightBox && e.code === "ArrowLeft") {
+    return removeImageIndex();
+  }
+});
