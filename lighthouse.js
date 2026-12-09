@@ -45,3 +45,21 @@ window.addEventListener("click", (e) => {
     showLightBox = false;
   }
 });
+
+function addImageIndex() {
+  arrayIndex = arrayIndex === photosArray.length - 1 ? 0 : arrayIndex + 1;
+  updateDom(arrayIndex);
+}
+
+function removeImageIndex() {
+  arrayIndex = arrayIndex === 0 ? photosArray.length - 1 : arrayIndex - 1;
+  updateDom(arrayIndex);
+}
+
+lightboxNext.addEventListener("click", () => {
+  addImageIndex();
+});
+
+lightboxPrev.addEventListener("click", () => {
+  removeImageIndex();
+});
